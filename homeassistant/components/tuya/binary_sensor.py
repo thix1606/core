@@ -36,6 +36,10 @@ class TuyaBinarySensorEntityDescription(
     # Value or values to consider binary sensor to be "on"
     on_value: bool | float | int | str | set[bool | float | int | str] = True
 
+    # Value or values to consider binary sensor to be "off"; when set, any
+    # other value is reported as unknown
+    off_value: bool | float | int | str | set[bool | float | int | str] | None = None
+
     # For DPType.BITMAP, the bitmap_key is used to extract the bit mask
     bitmap_key: str | None = None
 
@@ -309,6 +313,7 @@ BINARY_SENSORS: dict[DeviceCategory, tuple[TuyaBinarySensorEntityDescription, ..
             key=DPCode.CLOSED_OPENED,
             device_class=BinarySensorDeviceClass.DOOR,
             on_value="open",
+            off_value="closed",
         ),
         # lock_motor_state is true when the lock is unlocked, which matches
         # the "on means unlocked" convention of the lock device class
@@ -584,6 +589,7 @@ async def async_setup_entry(
                             description.dpcode or description.key,
                             description.bitmap_key,
                             description.on_value,
+                            description.off_value,
                         )
                     )
                 )

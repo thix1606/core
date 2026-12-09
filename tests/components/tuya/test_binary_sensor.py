@@ -206,6 +206,13 @@ async def test_camera_pet_feeder(
         ),
         (
             "jtmspro_xqeob8h6",
+            "binary_sensor.s1_ty_ble_pro_2_door",
+            "closed_opened",
+            "unknown",
+            "unknown",
+        ),
+        (
+            "jtmspro_xqeob8h6",
             "binary_sensor.s1_ty_ble_pro_2_lock",
             "lock_motor_state",
             True,
